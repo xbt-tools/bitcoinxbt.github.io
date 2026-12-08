@@ -1,0 +1,38 @@
+---
+layout: default
+title: Bitcoin XBT Timeline | Network Reference
+description: A dated timeline of BIP 110, the Bitcoin XBT chain split, release candidates, BLAKE2b activation at height 961640,
+  and the production mainnet release.
+robots: index, follow
+og_image_alt: Bitcoin XBT independent network reference
+---
+
+<main>
+<section class="page-intro">
+    <div class="content-narrow">
+     <p class="eyebrow">Verified timeline</p>
+     <h1>Events from BIP 110 through BLAKE2b mainnet</h1>
+     <div class="intro-copy"><p>Exact dates, heights, hashes, tags, and source links track the proposal, chain split, release candidates, BLAKE2b activation, and first production release.</p></div>
+    </div>
+    <a class="scroll-cue" href="#timeline-events"><img src="../scroll-down.svg" alt="" aria-hidden="true" /></a>
+   </section>
+   <section class="timeline-page" id="timeline-events">
+    <div class="content-wide timeline-list">
+     <article class="timeline-item"><time class="timeline-date">24 Oct 2025</time><div class="timeline-event"><a href="https://github.com/bitcoin/bips/blob/master/bip-0110.mediawiki" rel="noreferrer"><h2>Initial BIP 110 draft recorded</h2><p>The first draft appears in the official BIP repository changelog.</p></a></div><div class="timeline-status"><span class="status-label">Verified</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">3 Dec 2025</time><div class="timeline-event"><a href="https://github.com/bitcoin/bips/blob/master/bip-0110.mediawiki" rel="noreferrer"><h2>BIP 110 assigned</h2><p>The Reduced Data Temporary Softfork proposal receives BIP number 110.</p></a></div><div class="timeline-status"><span class="status-label">Verified</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">25 Jun 2026</time><div class="timeline-event"><a href="https://github.com/bitcoin/bips/blob/master/bip-0110.mediawiki" rel="noreferrer"><h2>Proposal advanced to Complete</h2><p>The status change is recorded in the official BIP repository.</p></a></div><div class="timeline-status"><span class="status-label">Verified</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">8 Aug 2026<br>Height 961,631</time><div class="timeline-event"><a href="https://mempool.space/block/00000000000000000000807f9dc917442a67910426d79ebb2f8aa2149327ce8a" rel="noreferrer"><h2>Last shared Bitcoin block</h2><p>Hash <code>00000000000000000000807f9dc917442a67910426d79ebb2f8aa2149327ce8a</code> is present in both histories.</p></a></div><div class="timeline-status"><span class="status-label">Verified</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">8 Aug 2026<br>Height 961,632</time><div class="timeline-event"><a href="https://mempool.guide/block/0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16" rel="noreferrer"><h2>The block histories diverge</h2><p>Bitcoin mainnet and the BIP 110 enforcement branch accept different blocks at height 961,632.</p></a></div><div class="timeline-status"><span class="status-label">Verified</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">9 Aug 2026</time><div class="timeline-event"><a href="https://github.com/bitcoin/bips/blob/master/bip-0110.mediawiki" rel="noreferrer"><h2>BIP 110 marked Closed</h2><p>The changelog cites the chain split and stalled mining.</p></a></div><div class="timeline-status"><span class="status-label">Verified</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">12 to 28 Aug 2026</time><div class="timeline-event"><h2>Intermittent SHA-256d branch mining</h2><p>The enforcement branch advances through height 961,639, which becomes its final SHA-256d block.</p></div><div class="timeline-status"><span class="status-label">Observed</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">15 Aug 2026</time><div class="timeline-event"><a href="https://github.com/bitcoinknots/bitcoin/pull/359" rel="noreferrer"><h2>BLAKE2b proof-of-work implementation opened</h2><p>Bitcoin Knots PR #359 publishes the version-2 header and BLAKE2b implementation for review.</p></a></div><div class="timeline-status"><span class="status-label">Development</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">21 Aug 2026<br>Testnet4 149,460</time><div class="timeline-event"><a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc1" rel="noreferrer"><h2>RC1 testnet activation</h2><p>A BLAKE2b test chain forms and is later superseded.</p></a></div><div class="timeline-status"><span class="status-label">Superseded</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">22 Aug 2026<br>Testnet4 149,537</time><div class="timeline-event"><a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc2" rel="noreferrer"><h2>RC2 testnet activation</h2><p>The second signed candidate activates and is later superseded by RC3.</p></a></div><div class="timeline-status"><span class="status-label">Superseded</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">27 Aug 2026<br>Testnet4 150,027</time><div class="timeline-event"><a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc3" rel="noreferrer"><h2>RC3 signed testnet tag</h2><p>The third candidate moves the testnet4 activation boundary before mainnet parameters are introduced.</p></a></div><div class="timeline-status"><span class="status-label">Superseded</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">30 Aug 2026<br>Height 961,640</time><div class="timeline-event"><a href="https://mempool.guide/block/0000000000000050c1e5f69672f459293be14f46e5a494e7a8c8541396f18eeb" rel="noreferrer"><h2>BLAKE2b mainnet activated</h2><p>RC4 sets the mainnet transition height and the first version-2 BLAKE2b block is mined at 06:14:39 UTC.</p></a></div><div class="timeline-status"><span class="status-label">Active</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">1 Sep 2026</time><div class="timeline-event"><a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc5" rel="noreferrer"><h2>RC5 retained the live chain</h2><p>The signed candidate preserves height 961,640 and adds mainnet transition checkpoints.</p></a></div><div class="timeline-status"><span class="status-label">Verified</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">2 Sep 2026<br>19:02 UTC</time><div class="timeline-event"><a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508" rel="noreferrer"><h2>First production mainnet release</h2><p>Bitcoin Knots 29.4.1.knots20260508 ships with the BLAKE2b mainnet consensus changes and opt-in unified signature hash.</p></a></div><div class="timeline-status"><span class="status-label">Released</span></div></article>
+     <article class="timeline-item"><time class="timeline-date">Current</time><div class="timeline-event"><a href="https://mempool.guide/" rel="noreferrer"><h2>Explorer and operational infrastructure</h2><p>Mempool.Guide provides Bitcoin XBT block, transaction, and address exploration. Additional wallet, custody, and exchange services can be documented as they become verifiable.</p></a></div><div class="timeline-status"><span class="status-label">Operational</span></div></article>
+    </div>
+   </section>
+  </main>

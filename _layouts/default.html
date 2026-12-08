@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+{% include head.html %}
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+  {% include network-banner.html %}
+  {% include navbar.html %}
+  {{ content }}
+  {% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,808 @@
+---
+layout: default
+title: Bitcoin XBT History | Network Reference
+description: A sourced history of Bitcoin XBT, covering the BIP 110 proposal, the chain split at block 961,632, the SHA-256d
+  enforcement branch, BLAKE2b activation, and the first release.
+robots: index, follow, max-image-preview:large
+og_image_alt: Bitcoin XBT network reference
+twitter_image_alt: Bitcoin XBT network reference
+schema_type: WebPage
+schema_name: Bitcoin XBT History
+---
+
+<main>
+   <section class="page-intro">
+    <div class="content-narrow">
+     <p class="eyebrow">
+      The History of Bitcoin XBT
+     </p>
+     <h1>
+      What is Bitcoin XBT?
+     </h1>
+     <div class="intro-copy">
+      <p>
+       A chronological record of the BIP 110 proposal, the 8 August 2026 chain split, the SHA-256d enforcement branch, 
+       the BLAKE2b activation at block 961,640, and the first release.
+     </p>
+     </div>
+    </div>
+
+    <a
+     class="scroll-cue"
+     href="#history-content"
+    >
+     <img
+      src="../scroll-down.svg"
+      alt=""
+      aria-hidden="true"
+     />
+    </a>
+   </section>
+
+   <div class="article-layout" id="history-content">
+    <aside aria-label="History page sections" class="article-nav">
+     <p>
+      On this page
+     </p>
+     <a href="#overview">
+      Overview
+     </a>
+     <a href="#origins">
+      1. BIP 110 Proposal
+     </a>
+     <a href="#deployment">
+      2. Signaling and Activation
+     </a>
+     <a href="#chain-split">
+      3. Chain Split
+     </a>
+     <a href="#early-branch">
+      4. Branch History
+     </a>
+     <a href="#blake2b">
+      5. BLAKE2b Hard Fork
+     </a>
+     <a href="#identity">
+      6. Network Identity
+     </a>
+     <a href="#timeline">
+      Timeline
+     </a>
+     <a href="#references">
+      Sources
+     </a>
+    </aside>
+
+    <article>
+     <section class="prose-section" id="overview">
+      <span class="phase-number">
+       Overview
+      </span>
+      <h2>
+       What is Bitcoin XBT?
+      </h2>
+      <p>
+       <a href="https://bip110.org" rel="noreferrer">BIP 110</a> is a Bitcoin Imporvement Proposal (BIP) authored and maintained by Dathon Ohm. 
+       The proposal introduces consensus restrictions on certain uses of data within Bitcoin transactions.
+      </p>
+      <p>
+       The proposal's mandatory-signaling period began on 8 August 2026. At block height 961,632, nodes enforcing BIP 110 rejected a block that did not contain the required signal,
+       while nodes not enforcing the proposal accepted it. The enforcing nodes instead accepted a competing signaling block at the same height. 
+       This caused the BIP 110 enforcement branch to split from the Bitcoin BTC mainnet from height 961,632 onward.
+      </p>
+      <p>
+       The signaling block became the first block of the BIP 110 enforcement branch. Although the branch continued to use SHA-256d proof-of-work and the inherited mining difficulty, 
+       it attracted only a small fraction of the network hash power. This resulted in long intervals between blocks and prevented the branch from operating at the normal pace.
+      </p>
+      <p>
+       Development subsequently moved to a Bitcoin Knots hard fork that replaced SHA-256d with BLAKE2b. The final mainnet parameters set block 961,640 as the first BLAKE2b block, following block 961,639, the final SHA-256d block on the branch.<sup><a href="#ref-12">[12]</a></sup>
+      </p>
+      <p>
+       Bitcoin XBT continues the historical BIP 110 enforcement branch as an independent network using BLAKE2b proof-of-work. The BLAKE2b chain became active on 30 August 2026, and Bitcoin XBT first mainnet released on 2 September 2026.<sup><a href="#ref-15">[15]</a></sup>
+      </p>
+     </section>
+
+     <section class="prose-section" id="origins">
+      <span class="phase-number">
+       Chapter 1
+      </span>
+      <h2>
+       BIP 110 Proposal
+      </h2>
+      <p>
+       <a href="https://bip110.org" rel="noreferrer">BIP 110</a> was written by Dathon Ohm and credited Luke Dashjr with the original draft and advice. Its initial draft was recorded on 24 October 2025, it was assigned BIP number 110 on 3 December 2025, and it advanced to <strong>Complete</strong> status on 25 June 2026.<sup><a href="#ref-1">[1]</a></sup>
+      </p>
+      <p>
+       The proposal described arbitrary-data storage as a burden on node operators and as competition for block space that could otherwise be used for payments. It proposed seven temporary consensus restrictions intended to remain active for 52,416 blocks, approximately one year, while longer-term approaches were considered.
+      </p>
+
+      <h3>
+       Proposed consensus rules
+      </h3>
+      <p>
+       If the deployment reached its <code>ACTIVE</code> state, blocks would be checked against seven additional rules:
+      </p>
+      <ol>
+       <li>
+        Newly created output scripts longer than 34 bytes would be invalid, except that an output beginning with <code>OP_RETURN</code> could contain up to 83 bytes.
+       </li>
+       <li>
+        Individual <code>OP_PUSHDATA*</code> payloads and script-argument witness items longer than 256 bytes would be invalid, with an exemption for BIP 16 redeem scripts.
+       </li>
+       <li>
+        Spending an undefined witness version or undefined Tapleaf version would be invalid, although creating an output using an undefined witness version would remain valid.
+       </li>
+       <li>
+        Taproot spends containing an annex would be invalid.
+       </li>
+       <li>
+        Taproot control blocks longer than 257 bytes would be invalid.
+       </li>
+       <li>
+        Tapscripts containing an <code>OP_SUCCESS*</code> opcode would be invalid, including when the opcode appeared in an unexecuted branch.
+       </li>
+       <li>
+        Tapscripts executing <code>OP_IF</code> or <code>OP_NOTIF</code> would be invalid regardless of the condition's result.
+       </li>
+      </ol>
+      <p>
+       The proposal distinguished these consensus rules from relay and mining policies, which determine how nodes handle unconfirmed transactions without changing block validity.
+      </p>
+
+      <h3>
+       UTXO grandfathering
+      </h3>
+      <p>
+       For most input-side checks, an unspent transaction output, or UTXO, created before activation would be exempt. This was intended to preserve the spendability of outputs created under the earlier rules. Outputs created while the deployment was active would remain subject to the new output-size restriction. All BIP 110 restrictions would cease after the temporary deployment expired.<sup><a href="#ref-1">[1]</a></sup>
+      </p>
+     </section>
+
+     <section class="prose-section" id="deployment">
+      <span class="phase-number">
+       Chapter 2
+      </span>
+      <h2>
+       Signaling and Activation
+      </h2>
+      <p>
+       BIP 110 used a modified form of the BIP 9 version-bits system. Its deployment was named <code>reduced_data</code> and assigned version bit 4. Miners could signal support by setting that bit in the version field of a block.
+      </p>
+
+      <div class="data-table-wrap">
+       <table class="data-table">
+        <thead>
+         <tr>
+          <th>
+           Parameter
+          </th>
+          <th>
+           BIP 110 value
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>
+           Start time
+          </td>
+          <td>
+           1 December 2025, 00:00 UTC
+          </td>
+         </tr>
+         <tr>
+          <td>
+           Signaling threshold
+          </td>
+          <td>
+           1,109 of 2,016 blocks, or 55%
+          </td>
+         </tr>
+         <tr>
+          <td>
+           Mandatory-signaling window
+          </td>
+          <td>
+           Heights 961,632 through 963,647
+          </td>
+         </tr>
+         <tr>
+          <td>
+           Latest lock-in height
+          </td>
+          <td>
+           963,648
+          </td>
+         </tr>
+         <tr>
+          <td>
+           Latest activation height
+          </td>
+          <td>
+           965,664
+          </td>
+         </tr>
+         <tr>
+          <td>
+           Active duration
+          </td>
+          <td>
+           52,416 blocks, approximately one year
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+
+      <p>
+       The 55% threshold was lower than the 95% threshold commonly used by standard BIP 9 deployments. BIP 110 also replaced a time-based failure deadline with a maximum activation height, introduced a period of mandatory signaling, and added an <code>EXPIRED</code> state that would end enforcement after approximately one year.<sup><a href="#ref-1">[1]</a></sup>
+      </p>
+      <p>
+       Mandatory signaling and activation were separate stages. During the mandatory-signaling window, enforcing nodes required bit 4 in every block. The seven reduced-data rules would take effect only after the deployment entered <code>LOCKED_IN</code> and later reached <code>ACTIVE</code>. The enforcement branch did not reach height 963,648 under the original schedule, so the original deployment never locked in and the seven restrictions never became active on that branch.
+      </p>
+     </section>
+
+     <section class="prose-section" id="chain-split">
+      <span class="phase-number">
+       Chapter 3
+      </span>
+      <h2>
+       Chain Split
+      </h2>
+      <p>
+       Mandatory signaling began on 8 August 2026 at block 961,632. At this block height, AntPool mined a block without version bit 4. Nodes not enforcing BIP 110 accepted the block,
+       while enforcing nodes rejected it because the height was the beginning of the mandatory-signaling window. The enforcing nodes instead accepted a competing bit-4-signaling block mined 
+       by Roughnecks through OCEAN DATUM.<sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-4">[4]</a></sup>
+      </p>
+
+      <div class="data-table-wrap">
+       <table class="data-table">
+        <thead>
+         <tr>
+          <th>
+           Block history
+          </th>
+          <th>
+           Height
+          </th>
+          <th>
+           Block hash
+          </th>
+          <th>
+           Bit 4
+          </th>
+          <th>
+           Miner or path
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>
+           Bitcoin BTC mainnet
+          </td>
+          <td>
+           961,632
+          </td>
+          <td>
+           <a class="hash" href="https://mempool.space/block/00000000000000000000d1e01392faa65ceeaed307f0a3159144b84146ff24ba" rel="noreferrer">00000000000000000000d1e01392faa65ceeaed307f0a3159144b84146ff24ba</a>
+          </td>
+          <td>
+           Absent
+          </td>
+          <td>
+           AntPool
+          </td>
+         </tr>
+         <tr>
+          <td>
+           BIP 110 enforcement branch
+          </td>
+          <td>
+           961,632
+          </td>
+          <td>
+           <a class="hash" href="https://mempool.guide/block/0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16" rel="noreferrer">0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16</a>
+          </td>
+          <td>
+           Present
+          </td>
+          <td>
+           Roughnecks through OCEAN DATUM
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+
+      <p>
+       Bitcoin BTC mainnet and the BIP 110 enforcement branch share the same history through block 961,631. That block, the last common block, has the hash
+       <a class="hash" href="https://mempool.space/block/00000000000000000000807f9dc917442a67910426d79ebb2f8aa2149327ce8a" rel="noreferrer">00000000000000000000807f9dc917442a67910426d79ebb2f8aa2149327ce8a</a>.<sup><a href="#ref-2">[2]</a></sup>
+      </p>
+
+      <p>
+       After block height 961,632, each group of nodes subsequently treated its own block as the valid block, creating two independent branches.
+      </p>
+      <p>
+       On 9 August 2026, the official BIP record was changed from <strong>Complete</strong> to <strong>Closed</strong>. Its changelog described the reason as a chain split followed by stalled mining.<sup><a href="#ref-1">[1]</a></sup>
+      </p>
+     </section>
+
+     <section class="prose-section" id="early-branch">
+      <span class="phase-number">
+       Chapter 4
+      </span>
+      <h2>
+       Branch History
+      </h2>
+      <p>
+       The enforcement branch initially continued to use SHA-256d, the same proof-of-work algorithm as Bitcoin mainnet. It also inherited a mining difficulty of approximately 127.48 trillion, which had been calibrated for the much larger amount of SHA-256d hash power mining Bitcoin. Only a small fraction of that hash power mined the enforcement branch.
+      </p>
+      <p>
+       Roughnecks mined the first two branch blocks on 8 August. Later blocks appeared intermittently, with gaps lasting from several hours to more than five days. Block 961,638 was observed on 23 August 2026,<sup><a href="#ref-5">[5]</a></sup> and one additional SHA-256d block, 961,639, was subsequently mined. Under the final mainnet parameters, block 961,639 became the last SHA-256d block before the BLAKE2b transition at height 961,640.<sup><a href="#ref-12">[12]</a></sup>
+      </p>
+
+      <div class="data-table-wrap">
+       <table class="data-table">
+        <thead>
+         <tr>
+          <th>
+           Height
+          </th>
+          <th>
+           Block timestamp, UTC
+          </th>
+          <th>
+           Time since prior branch block
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>961,632</td>
+          <td>8 August 2026, 20:12:12</td>
+          <td>First divergent block</td>
+         </tr>
+         <tr>
+          <td>961,633</td>
+          <td>8 August 2026, 21:49:26</td>
+          <td>1 hour 37 minutes</td>
+         </tr>
+         <tr>
+          <td>961,634</td>
+          <td>12 August 2026, 05:29:08</td>
+          <td>3 days 7 hours 40 minutes</td>
+         </tr>
+         <tr>
+          <td>961,635</td>
+          <td>12 August 2026, 09:18:27</td>
+          <td>3 hours 49 minutes</td>
+         </tr>
+         <tr>
+          <td>961,636</td>
+          <td>17 August 2026, 19:47:43</td>
+          <td>5 days 10 hours 29 minutes</td>
+         </tr>
+         <tr>
+          <td>961,637</td>
+          <td>21 August 2026, 18:48:48</td>
+          <td>3 days 23 hours 1 minute</td>
+         </tr>
+         <tr>
+          <td>961,638</td>
+          <td>23 August 2026, 05:04:57</td>
+          <td>1 day 10 hours 16 minutes</td>
+         </tr>
+         <tr>
+          <td>961,639</td>
+          <td>28 August 2026, 17:14:29</td>
+          <td>5 days 12 hours 9 minutes</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+
+      <p>
+       Bitcoin ordinarily adjusts its mining difficulty every 2,016 blocks. The branch's low block-production rate therefore delayed its progress toward the next adjustment. The BLAKE2b hard fork addressed this operational problem by defining a new proof-of-work system and new starting parameters beginning at block 961,640.
+      </p>
+     </section>
+
+     <section class="prose-section" id="blake2b">
+      <span class="phase-number">
+       Chapter 5
+      </span>
+      <h2>
+       BLAKE2b Hard Fork
+      </h2>
+      <p>
+       On 15 August 2026, Luke Dashjr opened Bitcoin Knots pull request #359, titled <strong>Hardfork: New BLAKE2b proof-of-work algorithm</strong>.<sup><a href="#ref-6">[6]</a></sup> The work introduced a BLAKE2b proof-of-work calculation and a version-2 block-header format intended to continue the BIP 110 enforcement branch after its stalled SHA-256d period.
+      </p>
+      <p>
+       The hard fork preserves the branch's earlier Bitcoin history, inherited UTXO set, and SHA-256d branch blocks rather than beginning from a new genesis block. Final mainnet parameters set block <strong>961,640</strong> as the first BLAKE2b block and include checkpoints covering the first BIP 110 branch block, the final SHA-256d block, and the first BLAKE2b block.<sup><a href="#ref-12">[12]</a></sup>
+      </p>
+
+      <h3>
+       Header and mining design
+      </h3>
+      <p>
+       Bitcoin XBT uses a 164-byte version-2 block header. The design includes four selectable ASIC profiles, additional nonce space, fields for an opt-in block-withholding defense, future merge-mining support, block height, and a transaction-count commitment.<sup><a href="#ref-6">[6]</a></sup> The release exposes the additional header fields through the <code>getblockheader</code> and <code>getblock</code> RPC methods.<sup><a href="#ref-15">[15]</a></sup>
+      </p>
+      <p>
+       General support for the BLAKE2b function does not by itself establish miner compatibility. Hardware, firmware, pool software, and the version-2 header and job formats must work together for a miner to produce valid blocks.
+      </p>
+
+      <h3>
+       Release path to mainnet
+      </h3>
+      <p>
+       Bitcoin Knots published a sequence of signed release candidates while the BLAKE2b implementation moved from testnet4 testing to mainnet activation. RC1 through RC3 used changing testnet4 activation boundaries. RC4 introduced the mainnet activation at height 961,640, RC5 retained the resulting mainnet chain, and the 29.4.1 release preserved those consensus parameters.
+      </p>
+
+      <div class="data-table-wrap">
+       <table class="data-table">
+        <thead>
+         <tr>
+          <th>
+           Release
+          </th>
+          <th>
+           Date
+          </th>
+          <th>
+           Network role
+          </th>
+          <th>
+           Historical status
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc1" rel="noreferrer">v29.4.1.knots20260508rc1</a>
+          </td>
+          <td>21 August 2026</td>
+          <td>Testnet4 activation at height 149,460</td>
+          <td>Superseded by RC2</td>
+         </tr>
+         <tr>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc2" rel="noreferrer">v29.4.1.knots20260508rc2</a>
+          </td>
+          <td>22 August 2026</td>
+          <td>Testnet4 activation at height 149,537</td>
+          <td>Superseded by RC3</td>
+         </tr>
+         <tr>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc3" rel="noreferrer">v29.4.1.knots20260508rc3</a>
+          </td>
+          <td>27 August 2026</td>
+          <td>Testnet4 activation at height 150,027</td>
+          <td>Superseded by RC4</td>
+         </tr>
+         <tr>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc4" rel="noreferrer">v29.4.1.knots20260508rc4</a>
+          </td>
+          <td>30 August 2026</td>
+          <td>Mainnet BLAKE2b activation at height 961,640</td>
+          <td>First live mainnet candidate</td>
+         </tr>
+         <tr>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc5" rel="noreferrer">v29.4.1.knots20260508rc5</a>
+          </td>
+          <td>1 September 2026</td>
+          <td>Retained height 961,640 and checkpointed the live chain</td>
+          <td>Final release candidate</td>
+         </tr>
+         <tr>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508" rel="noreferrer">v29.4.1.knots20260508</a>
+          </td>
+          <td>2 September 2026</td>
+          <td>First production mainnet released</td>
+          <td>Released</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+
+      <p>
+       RC4 was tagged on 30 August 2026 at 02:09 UTC.<sup><a href="#ref-13">[13]</a></sup> The first BLAKE2b mainnet block, height <strong>961,640</strong>, was mined later that morning at <strong>06:14:39 UTC</strong>. Its block hash is <code>0000000000000050c1e5f69672f459293be14f46e5a494e7a8c8541396f18eeb</code>, and the block uses the new 164-byte version-2 header.<sup><a href="#ref-12">[12]</a></sup>
+      </p>
+      <p>
+       RC5 was tagged on 1 September at 00:56 UTC and retained the chain that began at block 961,640.<sup><a href="#ref-14">[14]</a></sup> Bitcoin Knots then published 29.4.1.knots20260508 release on 2 September at 19:02 UTC. The final release includes the BLAKE2b proof-of-work algorithm, the temporary 800 kWU block-weight limit, the reduced-data flag-day changes, and the unified opt-in signature hash.<sup><a href="#ref-15">[15]</a></sup>
+      </p>
+
+      <h3>
+       Replay protection
+      </h3>
+      <p>
+       A change in proof of work does not automatically make ordinary transactions valid on only one chain. Bitcoin Knots pull request #357 introduced the optional <code>SIGHASH_UNIFIED</code> signature mode,<sup><a href="#ref-11">[11]</a></sup> and the implementation was included in the 29.4.1 release.<sup><a href="#ref-15">[15]</a></sup> Signatures that opt in use a different signed message and therefore are not valid under software that does not implement that signature mode.
+      </p>
+      <p>
+       Transactions using ordinary signature modes can remain replayable between compatible histories. Replay protection therefore depends on using the chain-specific signature mode when separating or spending coins across the two histories.
+      </p>
+
+      <h3>
+       Mainnet status
+      </h3>
+      <p>
+       Bitcoin XBT is operational under BLAKE2b proof-of-work. Block 961,639 is the final SHA-256d block on this branch, block 961,640 is the first BLAKE2b block, and Bitcoin Knots 29.4.1.knots20260508 is the signed final release carrying the mainnet consensus changes.<sup><a href="#ref-12">[12]</a></sup><sup><a href="#ref-15">[15]</a></sup>
+      </p>
+     </section>
+
+     <section class="prose-section" id="identity">
+      <span class="phase-number">
+       Chapter 6
+      </span>
+      <h2>
+       Network Identity
+      </h2>
+      <p>
+       The split at height 961,632 created a block history separate from Bitcoin (BTC) mainnet. Bitcoin BTC continued on the non-signaling SHA-256d chain, while Bitcoin XBT continues the BIP 110 enforcement branch.
+      </p>
+      <p>
+       At block <strong>961,640</strong>, Bitcoin XBT transitioned from SHA-256d to BLAKE2b proof-of-work and began using the version-2 block-header format. Block <strong>961,639</strong> is the final SHA-256d block on this branch.<sup><a href="#ref-12">[12]</a></sup> From height 961,640 forward, the chain requires compatible BLAKE2b nodes, miners, wallets, explorers, exchanges, and supporting infrastructure.
+      </p>
+      <p>
+       Despite these technical differences, Bitcoin XBT inherits Bitcoin's blockchain history and UTXO set through block 961,631, together with the BIP 110 enforcement-branch blocks that follow. Holders of eligible pre-split Bitcoin UTXOs may therefore control corresponding coins on both histories. Bitcoin XBT is a native proof-of-work coin rather than a token issued through a contract.
+      </p>
+      <p>
+       Bitcoin XBT's monetary policy preserves Bitcoin's 21 million coin maximum supply. The hard fork changes the chain's proof-of-work system and other consensus behavior rather than creating an additional token supply on top of the inherited ledger.
+      </p>
+      <p>
+       The first mainnet implementation is Bitcoin Knots 29.4.1.knots20260508, released on 2 September 2026. Its release notes document the BLAKE2b proof-of-work hard fork, the reduced-data flag-day changes, the temporary 800 kWU block-weight limit, the unified opt-in signature hash, and the version-2 block-header RPC fields.<sup><a href="#ref-15">[15]</a></sup>
+      </p>
+      <p>
+       <strong>Bitcoin XBT</strong> is the exchange listed name, and <strong>XBT</strong> is its exchange listed ticker.
+      </p>
+      <div class="callout">
+       <p>
+        <strong>
+         Historical distinction:
+        </strong>
+        Bitcoin BTC mainnet and Bitcoin XBT share the history through height 961,631. Their block histories diverge at height 961,632. Bitcoin XBT later changed proof of work from SHA-256d to BLAKE2b at height 961,640.
+       </p>
+      </div>
+     </section>
+
+     <section class="prose-section" id="timeline">
+          <span class="phase-number">Timeline</span>
+          <h2>Verified Chronology</h2>
+          <p>The following timeline presents the key dates and block heights in the history of Bitcoin XBT, 
+            from the original BIP 110 proposal through BLAKE2b mainnet activation and the first Bitcoin XBT release.
+         </p>
+
+          <div class="timeline-list compact-timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">24 Oct 2025</div>
+              <div class="timeline-event"><h3>Initial BIP 110 draft recorded</h3><p>The official BIP changelog records the proposal's initial draft.</p></div>
+              <div class="timeline-status"><span class="status-label">Verified</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">3 Dec 2025</div>
+              <div class="timeline-event"><h3>BIP 110 assigned</h3><p>The proposal entered the BIP repository as Reduced Data Temporary Softfork.</p></div>
+              <div class="timeline-status"><span class="status-label">Verified</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">25 Jun 2026</div>
+              <div class="timeline-event"><h3>Status advanced to Complete</h3><p>The official BIP record was updated before the deployment window.</p></div>
+              <div class="timeline-status"><span class="status-label">Verified</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">8 Aug 2026<br />Height 961,631</div>
+              <div class="timeline-event"><h3>Last shared block</h3><p>The final block included in both histories.</p></div>
+              <div class="timeline-status"><span class="status-label">Verified</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">8 Aug 2026<br />Height 961,632</div>
+              <div class="timeline-event"><h3>Histories diverged</h3><p>Bitcoin mainnet accepted a non-signaling block while enforcing nodes accepted a competing bit-4 block.</p></div>
+              <div class="timeline-status"><span class="status-label">Verified</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">9 Aug 2026</div>
+              <div class="timeline-event"><h3>BIP 110 marked Closed</h3><p>The BIP changelog cites the chain split and stalled mining.</p></div>
+              <div class="timeline-status"><span class="status-label">Verified</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">12 to 28 Aug 2026</div>
+              <div class="timeline-event"><h3>Intermittent SHA-256d blocks</h3><p>The enforcement branch advanced through height 961,639, which became its final SHA-256d block.</p></div>
+              <div class="timeline-status"><span class="status-label">Observed</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">15 Aug 2026</div>
+              <div class="timeline-event"><h3>BLAKE2b implementation opened</h3><p>PR #359 published the header-v2 proof-of-work work for review.</p></div>
+              <div class="timeline-status"><span class="status-label">Development</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">21 Aug 2026<br />Testnet4 149,460</div>
+              <div class="timeline-event"><h3>RC1 testnet activation</h3><p>A BLAKE2b test chain formed and was later superseded by a new activation boundary.</p></div>
+              <div class="timeline-status"><span class="status-label">Superseded</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">22 Aug 2026<br />Testnet4 149,537</div>
+              <div class="timeline-event"><h3>RC2 testnet activation</h3><p>The second signed candidate activated and was later superseded by RC3.</p></div>
+              <div class="timeline-status"><span class="status-label">Superseded</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">27 Aug 2026<br />Testnet4 150,027</div>
+              <div class="timeline-event"><h3>RC3 signed testnet tag</h3><p>The third candidate moved the BLAKE2b testnet4 boundary before mainnet parameters were introduced.</p></div>
+              <div class="timeline-status"><span class="status-label">Superseded</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">30 Aug 2026<br />Height 961,640</div>
+              <div class="timeline-event"><h3>BLAKE2b mainnet activated</h3><p>RC4 set the mainnet transition height, and the first version-2 BLAKE2b block was mined at 06:14:39 UTC.</p></div>
+              <div class="timeline-status"><span class="status-label">Active</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">1 Sep 2026</div>
+              <div class="timeline-event"><h3>RC5 retained the live chain</h3><p>The next signed candidate preserved the height-961,640 activation history and added the mainnet transition checkpoints.</p></div>
+              <div class="timeline-status"><span class="status-label">Verified</span></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">2 Sep 2026<br />19:02 UTC</div>
+              <div class="timeline-event"><h3>Bitcoin XBT first mainnet released</h3><p>The first signed production release Knots 29.4.1 shipped with the BLAKE2b mainnet consensus changes.</p></div>
+              <div class="timeline-status"><span class="status-label">Released</span></div>
+            </div>
+          </div>
+     </section>
+
+  <section class="prose-section" id="references">
+  <span class="phase-number">References</span>
+  <h2>Verified Primary Sources</h2>
+  <p>
+    Dated source material supporting the historical and technical claims documented on this page.
+  </p>
+
+  <div class="source-links guide-source-links">
+    <a id="ref-1" href="https://github.com/bitcoin/bips/blob/master/bip-0110.mediawiki" rel="noreferrer">
+      <span>01</span>
+      <span>
+        <strong>Official BIP 110 record</strong>
+        <small>Specification, deployment parameters, changelog, and closed status</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-2" href="https://mempool.space/block/00000000000000000000807f9dc917442a67910426d79ebb2f8aa2149327ce8a" rel="noreferrer">
+      <span>02</span>
+      <span>
+        <strong>Bitcoin block 961,631</strong>
+        <small>Last block shared by both histories</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-3" href="https://mempool.space/block/00000000000000000000d1e01392faa65ceeaed307f0a3159144b84146ff24ba" rel="noreferrer">
+      <span>03</span>
+      <span>
+        <strong>Bitcoin BTC block 961,632</strong>
+        <small>First divergent non-signaling block accepted by Bitcoin mainnet</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-4" href="https://mempool.guide/block/0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16" rel="noreferrer">
+      <span>04</span>
+      <span>
+        <strong>BIP 110 enforcement-branch block 961,632</strong>
+        <small>First divergent signaling block accepted by enforcing nodes</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-5" href="https://mempool.guide/block/000000000000000000002e54f5ee1567dca91a3e169d983e30786956a617ca5f" rel="noreferrer">
+      <span>05</span>
+      <span>
+        <strong>BIP 110 enforcement-branch block 961,638</strong>
+        <small>Observed SHA-256d branch block before the final pre-fork block</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-6" href="https://github.com/bitcoinknots/bitcoin/pull/359" rel="noreferrer">
+      <span>06</span>
+      <span>
+        <strong>BLAKE2b proof-of-work development</strong>
+        <small>Bitcoin Knots pull request #359</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-7" href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc1" rel="noreferrer">
+      <span>07</span>
+      <span>
+        <strong>RC1 source tag</strong>
+        <small>First documented BLAKE2b testnet4 release candidate</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-8" href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc2" rel="noreferrer">
+      <span>08</span>
+      <span>
+        <strong>RC2 source tag</strong>
+        <small>Superseding BLAKE2b testnet4 release candidate</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-9" href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc3" rel="noreferrer">
+      <span>09</span>
+      <span>
+        <strong>RC3 source tag</strong>
+        <small>Final testnet-focused candidate before mainnet activation</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-10" href="https://github.com/AcesHigh70/blake2b-testnet4" rel="noreferrer">
+      <span>10</span>
+      <span>
+        <strong>BLAKE2b testnet4 mining guide</strong>
+        <small>Archived implementation and mining documentation</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-11" href="https://github.com/bitcoinknots/bitcoin/pull/357" rel="noreferrer">
+      <span>11</span>
+      <span>
+        <strong>Opt-in unified signature hash</strong>
+        <small>Bitcoin Knots pull request #357</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-12" href="https://github.com/bitcoinknots/bitcoin/pull/385" rel="noreferrer">
+      <span>12</span>
+      <span>
+        <strong>BLAKE2b mainnet parameters</strong>
+        <small>Activation height, transition checkpoints, headline rule, and block 961,640 verification</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-13" href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc4" rel="noreferrer">
+      <span>13</span>
+      <span>
+        <strong>RC4 source tag</strong>
+        <small>Mainnet activation release candidate tagged 30 August 2026</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-14" href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508rc5" rel="noreferrer">
+      <span>14</span>
+      <span>
+        <strong>RC5 source tag</strong>
+        <small>Final candidate retaining the live height-961,640 chain</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-15" href="https://github.com/bitcoinknots/bitcoin/releases/tag/v29.4.1.knots20260508" rel="noreferrer">
+      <span>15</span>
+      <span>
+        <strong>Bitcoin XBT first mainnet releasd</strong>
+        <small>Signed production release containing the BLAKE2b mainnet consensus changes</small>
+      </span>
+      <b aria-hidden="true">↗</b>
+    </a>
+
+    <a id="ref-16" href="../sources">
+      <span>16</span>
+      <span>
+        <strong>Bitcoin XBT sources</strong>
+        <small>Site reference index and dated evidence</small>
+      </span>
+      <b aria-hidden="true">→</b>
+    </a>
+  </div>
+  </section>
+
+    </article>
+   </div>
+  </main>

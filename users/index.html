@@ -1,0 +1,945 @@
+---
+layout: default
+title: Bitcoin XBT Users Guide | Network Reference
+description: A practical guide to Bitcoin XBT, covering ownership after the chain split, accessing coins, wallet and exchange
+  support, coin separation, security risks, and network status.
+robots: index, follow, max-image-preview:large
+og_image_alt: Bitcoin XBT network reference
+twitter_image_alt: Bitcoin XBT network reference
+schema_type: WebPage
+schema_name: Bitcoin XBT Users Guide
+---
+
+<main>
+   <section class="page-intro">
+    <div class="content-narrow">
+     <p class="eyebrow">
+      Bitcoin XBT Users' Guide
+     </p>
+
+     <h1>
+      How to Use Bitcoin XBT Safely 
+     </h1>
+
+     <div class="intro-copy">
+      <p>
+       Practical guidance for understanding ownership, accessing coins, evaluating wallet and exchange support,
+       separating coins, checking compatibility, and avoiding common risks after the Bitcoin XBT chain split.
+      </p>
+     </div>
+    </div>
+
+    <a
+     class="scroll-cue"
+     href="#guide-content"
+    >
+     <img
+      src="../scroll-down.svg"
+      alt=""
+      aria-hidden="true"
+     />
+    </a>
+   </section>
+
+   <div class="article-layout" id="guide-content">
+    <aside aria-label="Users Guide sections" class="article-nav">
+     <p>
+      On this page
+     </p>
+
+     <a href="#overview">
+      Overview
+     </a>
+
+     <a href="#ownership">
+      1. Ownership and Access
+     </a>
+
+     <a href="#exchange">
+      2. Exchange Support
+     </a>
+
+     <a href="#wallet">
+      3. Wallet Support
+     </a>
+
+     <a href="#separation">
+      4. Coin Separation
+     </a>
+
+     <a href="#integration">
+      5. Integration Support
+     </a>
+
+     <a href="#security">
+      6. Security, Scams, and Risks
+     </a>
+
+    </aside>
+
+    <article>
+     <section class="prose-section" id="overview">
+      <span class="phase-number">
+       Overview
+      </span>
+
+      <h2>
+       Bitcoin XBT Users Guide
+      </h2>
+
+      <p>
+       This guide provides practical information for anyone seeking to understand, access, and safely use Bitcoin XBT.
+       It covers ownership following the Bitcoin BTC chain split, wallet and exchange support, coin separation,
+       compatibility with existing Bitcoin BTC features, security risks, and the current operational status of the network.
+      </p>
+
+      <p>
+       Bitcoin XBT is live under BLAKE2b proof of work. Wallet support, exchange support, network infrastructure,
+       and other services may still be coming operational. Bitcoin XBT will document verified support and 
+       provide guidance as that infrastructure becomes available.
+      </p>
+
+      <div class="data-table-wrap">
+       <table class="data-table">
+        <thead>
+         <tr>
+          <th>
+           Category
+          </th>
+          <th>
+           At a glance
+          </th>
+         </tr>
+        </thead>
+
+        <tbody>
+         <tr>
+          <td>
+           <strong>Project Name</strong>
+          </td>
+          <td>
+           Bitcoin XBT
+          </td>
+         </tr>
+
+         <tr>
+          <td>
+           <strong>Project Ticker</strong>
+          </td>
+          <td>
+           XBT
+          </td>
+         </tr>
+
+         <tr>
+          <td>
+           <strong>Algorithem</strong>
+          </td>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin/pull/359" rel="noreferrer">
+            BLAKE2b Proof-of-Work
+            </a>
+          </td>
+         </tr>
+
+         <tr>
+          <td>
+           <strong>Reference Software</strong>
+          </td>
+          <td>
+           <a href="https://github.com/bitcoinknots/bitcoin" rel="noreferrer">
+            Bitcoin Knots
+           </a>
+          </td>
+         </tr>
+
+         <tr>
+          <td>
+           <strong>Wallet Support</strong>
+          </td>
+          <td>
+            <a href="../directory/#releases">
+            Bitcoin Knots Node and Wallet in One
+            </a>
+          </td>
+         </tr>
+
+         <tr>
+          <td>
+           <strong>Block Explorer</strong>
+          </td>
+          <td>
+            <a href="https://mempool.guide/" rel="noreferrer">
+            Mempool.Guide
+            </a>
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </section>
+
+     <section class="prose-section" id="ownership">
+      <span class="phase-number">
+       Chapter 1
+      </span>
+
+      <h2>
+       Ownership and Access
+      </h2>
+
+      <h3>
+       I own Bitcoin BTC. How do I know if I have Bitcoin XBT?
+      </h3>
+
+      <p>
+       Bitcoin BTC and Bitcoin XBT share the same blockchain history through block <strong>961,631</strong>.
+       Their block histories diverged beginning at block <strong>961,632</strong>.
+      </p>
+
+      <p>
+       If you held Bitcoin BTC before the time of the split, roughly 8 August 2026,
+       you should also have corresponding Bitcoin XBT coins on the Bitcoin XBT blockchain.
+      </p>
+
+      <h4>
+       If you held Bitcoin in self-custody
+      </h4>
+
+      <p>
+       If your Bitcoin BTC was controlled by a self-custody wallet for which <strong>you hold the private keys or seed phrase</strong>,
+       and those coins existed before the chain split, you should also own the corresponding Bitcoin XBT coins.
+      </p>
+
+      <p>
+       Your Bitcoin BTC does not need to be converted, exchanged, registered, or redeemed to create Bitcoin XBT.
+       Your Bitcoin XBT coins are already on the Bitcoin XBT chain. You will be able to control them using the same private keys 
+       that controlled your Bitcoin BTC before the split.
+      </p>
+
+      <h4>
+       If your Bitcoin was held by an exchange or custodian
+      </h4>
+
+      <p>
+       If an exchange, broker, ETF, wallet service, or other custodian controlled the private keys at the time of the split,
+       then that service controls the corresponding keys on the Bitcoin XBT chain. See the 
+       <a href="#exchange">Exchange Support</a> selction for more details.
+      </p>
+
+      <h4>
+       If you received Bitcoin BTC after the split
+      </h4>
+
+      <p>
+       Bitcoin BTC received from transactions occurring after block 961,631 does not automatically have a corresponding
+       Bitcoin XBT balance.
+      </p>
+
+      <p>
+       From block 961,632 onward, Bitcoin BTC and Bitcoin XBT are on seperate branches.
+      </p>
+
+      <div class="callout">
+       <p>
+        <strong>Important:</strong>
+        Having Bitcoin XBT associated with your keys does not require any immediate action. 
+        Before attempting to access or move those coins, verify wallet compatibility, understand the current replay behavior, 
+        confirm the software is authentic, and make sure the network is operational.
+       </p>
+      </div>
+
+      <h3>
+       How can I check my Bitcoin XBT balance?
+      </h3>
+
+      <p>
+       Bitcoin XBT blocks, transactions, and addresses can be inspected using
+       <a href="https://mempool.guide/" rel="noreferrer">Mempool.Guide</a>.
+      </p>
+
+      <p>
+       You can enter a Bitcoin-style address and inspect the corresponding activity on the Bitcoin XBT chain.
+       Because BTC and XBT share compatible-looking address formats, make sure you are using the Bitcoin XBT explorer and network context.
+      </p>
+
+      <div class="callout">
+      <p>
+      <strong>Important:</strong>
+       Never enter your seed phrase or private key to check a balance.
+      </p>
+      </div>
+
+      <p>
+       The verified explorer currently referenced by Bitcoin XBT is Mempool.Guide.
+      </p>
+
+      <h3>
+       How do I access my Bitcoin XBT?
+      </h3>
+
+      <p>
+       If you controlled Bitcoin BTC before the chain split, the corresponding pre-split coins may already exist under the same
+       keys in the Bitcoin XBT ledger.
+      </p>
+
+      <p>
+       You do not need to register, redeem, convert, or claim them from another party.
+      </p>
+
+      <p>
+       Accessing these coins requires a Bitcoin XBT-compatible wallet software capable of recognizing the Bitcoin XBT network
+       and creating valid transactions for it. See the <a href="#wallet">Wallet Support</a> section for more details.
+      </p>
+
+      <p>
+       We strongly recommend you perform safely seperate your Bitcoin XBT from your Bitcoin BTC before attempting to move either coin.
+       See the <a href="#separation">Coin Seperation</a> section for more details.
+      </p>
+
+      <div class="callout">
+      <p>
+      <strong>Important:</strong>
+       Do not import your seed phrase into unfamiliar software.
+      </p>
+      </div>
+
+      <p>
+       Your Bitcoin seed phrase or private keys may control valuable coins on both Bitcoin BTC and Bitcoin XBT.
+      </p>
+
+      <p>
+       Entering those credentials into an unverified wallet, website, claiming tool, or third-party service could expose
+       coins on both networks.
+      </p>
+
+      <div class="callout">
+      <p>
+      <strong>Important:</strong>
+      There is no "claim process" or "claim deadline". If you keep your Bitcoin BTC keys secure, your corresponding Bitcoin XBT
+      coins will be secure also.
+      </p>
+      </div>
+
+      <p>
+       It is often safer to wait until your existing wallet client or your existing exchange supports 
+       Bitcoin XBT before attempting to access it.
+      </p>
+
+      <p>
+       Be especially cautious of websites or individuals offering to "claim your Bitcoin XBT" in exchange for your seed phrase,
+       private keys, wallet file, or an upfront payment.
+      </p>
+     </section>
+
+     <section class="prose-section" id="exchange">
+      <span class="phase-number">
+       Chapter 2
+      </span>
+
+      <h2>
+       Exchange Support
+      </h2>
+
+      <h3>
+       What if I held Bitcoin on an exchange or with a custodian?
+      </h3>
+
+      <p>
+       Holding Bitcoin BTC through an exchange or custodian is different from holding Bitcoin BTC in self-custody.
+      </p>
+
+      <p>
+       The party controlling the private keys at the time of the split controls the corresponding Bitcoin XBT coins.
+      </p>
+
+      <p>
+       If your Bitcoin BTC was held by an exchange, broker, custodial wallet, ETF, or similar service,
+       you should not assume that you personally have direct access to the corresponding Bitcoin XBT.
+       Whether you receive access to any Bitcoin XBT associated with your account depends on the custodian's policies
+       and support for the network. 
+      </p>
+
+      <p>
+       The service may choose to:
+      </p>
+
+      <ul>
+       <li>Support Bitcoin XBT and provide access to customers.</li>
+       <li>Distribute corresponding coins at a later date.</li>
+       <li>Support trading without deposits or withdrawal.</li>
+       <li>Delay a decision while the network develops.</li>
+       <li>Provide no Bitcoin XBT support.</li>
+      </ul>
+
+      <p>
+       Reputable exchanges and custodians should make an official statement describing its Bitcoin XBT policy.
+       If your exchange or custodian has not yet provided support for Bitcoin XBT, either wait till they provide support
+       for Bitcoin XBT or contact your exchange or custodian directly to confirm whether they plan to provide access to Bitcoin XBT.
+      </p>
+
+      <h3>
+       How do I buy, sell, and trade Bitcoin XBT?
+      </h3>
+
+      <p>
+       Bitcoin XBT can be transferred peer-to-peer. Exchange availability depends on each service's independent
+       decision to support Bitcoin XBT deposits, withdrawals, custody, or trading.
+      </p>
+
+      <p>
+       Bitcoin XBT publishes exchange support only after the service and its operational network support can be verified.
+      </p>
+
+      <h3>
+       Which exchanges support Bitcoin XBT?
+      </h3>
+
+      <div class="callout">
+      <p>
+      <strong>Important:</strong>
+       Only use an exchange after it explicitly identifies support for the Bitcoin XBT network and confirms the relevant deposit, withdrawal, or trading service.
+      </p>
+      </div>
+
+      <p>
+       The project-declared listing name is <strong>Bitcoin XBT</strong> and the project-declared ticker is <strong>XBT</strong>.
+       An exchange may use a different internal or public symbol if required to avoid a ticker collision.
+      </p>
+
+      <p>
+       Do not send Bitcoin XBT to an exchange unless the exchange has explicitly confirmed support for the Bitcoin XBT network.
+       Support for Bitcoin BTC does not imply support for Bitcoin XBT.
+      </p>
+
+     </section>
+
+     <section class="prose-section" id="wallet">
+      <span class="phase-number">
+       Chapter 3
+      </span>
+
+      <h2>
+       Wallet Support
+      </h2>
+
+      <h3>
+       Which wallets support Bitcoin XBT?
+      </h3>
+
+      <p>
+       Bitcoin Knots, the primary node maintainers of Bitcoin XBT has a native
+       <a href="../directory/#releases">node and wallet in one</a>.
+      </p>
+
+      <h3>
+       Can I use my existing Bitcoin BTC wallet with Bitcoin XBT?
+      </h3>
+
+      <p>
+       The fact that Bitcoin BTC and Bitcoin XBT share historical keys, addresses, and pre-split ownership
+       does not mean that ordinary Bitcoin wallet software is compatible with Bitcoin XBT.
+      </p>
+
+      <p>
+       Some wallets may eventually add native Bitcoin XBT support. Others may never support it.
+      </p>
+
+      <div class="callout">
+      <p>
+      <strong>Important:</strong>
+       Do not import your existing Bitcoin seed phrase into another wallet simply because that wallet claims to support XBT.
+      </p>
+      </div>
+
+      <p>
+       Verify the exact wallet, version, view source, network support, and transaction behavior first.
+      </p>
+
+      <h3>
+       Do hardware wallets support Bitcoin XBT?
+      </h3>
+
+      <p>
+       There are no hardware wallets that currently support Bitcoin XBT.
+       Bitcoin XBT will post it here once a hardware wallet adds support for Bitcoin XBT.
+      </p>
+
+      <p>
+       A hardware wallet may be capable of signing Bitcoin BTC style transactions while its companion software,
+       firmware, derivation handling, network identification, or transaction validation does not properly support Bitcoin XBT.
+      </p>
+
+      <p>
+       Do not treat the signing capability as support. Wait until the specific hardware wallet publishes their official support of Bitcoin XBT.
+      </p>
+     </section>
+
+     <section class="prose-section" id="separation">
+      <span class="phase-number">
+       Chapter 4
+      </span>
+
+      <h2>
+       Coin Separation
+      </h2>
+
+      <h3>
+       What is coin separation?
+      </h3>
+
+      <p>
+       Coin separation, sometimes called coin splitting, is the process of establishing independent control over
+       corresponding coins on two chains after a blockchain split.
+      </p>
+
+      <p>
+       The objective is to reach a state where:
+      </p>
+
+      <ul>
+       <li>Bitcoin BTC can be spent without unintentionally spending Bitcoin XBT</li>
+       <li>Bitcoin XBT can be spent without unintentionally spending Bitcoin BTC</li>
+      </ul>
+
+      <h3>
+       How do I safely separate my Bitcoin BTC and Bitcoin XBT?
+      </h3>
+
+      <p>
+       Currently, the safest way to perform a coin separation is to send your Bitcoin BTC
+       from your pre-split address to a new address that you control with an <code>OP_RETURN</code>
+       of greater than 83 bytes.
+      </p>
+
+      <p>
+       The reason this works is because Bitcoin XBT does not allow 
+       transactions with <code>OP_RETURN</code> greater than 83 bytes. Therefor, only your Bitcoin BTC
+       would move to the new address. See this coin seperation video by 
+       <a href="https://www.youtube.com/watch?v=t8DTumfYd0w" rel="noreferrer">Bitcoin University</a>
+       for more details.
+      </p>
+
+      <h3>
+       Can I move my Bitcoin BTC and still access my Bitcoin XBT?
+      </h3>
+
+      <p>
+       Moving Bitcoin BTC after the split does not erase the historical Bitcoin XBT ledger.
+      </p>
+
+      <p>
+       The two networks have separate block histories beginning at height 961,632.
+       A Bitcoin BTC transaction that occurs only on Bitcoin BTC does not automatically spend the corresponding coins on Bitcoin XBT.
+      </p>
+
+      <p>
+       However, transactions involving pre-split coins can create complexities because similar transactions
+       may be valid on both networks.
+      </p>
+
+      <p>
+       If you have pre-split Bitcoin BTC, the best practice is to perform a coin seperation first.
+      </p>
+
+      <p>
+       If you have already moved your Bitcoin BTC after the split, this does not necessarily mean your Bitcoin XBT is lost.
+       You must keep a record of the addresses and private keys associated with Bitcoin BTC that you moved in order to access the 
+       Bitcoin XBT that may still be in your account.
+      </p>
+
+     </section>
+
+     <section class="prose-section" id="integration">
+      <span class="phase-number">
+       Chapter 5
+      </span>
+
+      <h2>
+       Integration Support
+      </h2>
+
+      <h3>
+       Are Lightning, Taproot, SegWit, and other Bitcoin features compatible with Bitcoin XBT?
+      </h3>
+
+      <p>
+       Bitcoin XBT inherits Bitcoin's transaction model and the consensus features that existed before the chain split,
+       including SegWit and Taproot. The transition to BLAKE2b changes proof-of-work and the block-header format;
+       it does not replace Bitcoin's underlying transaction system.
+      </p>
+
+      <h4>
+       SegWit
+      </h4>
+
+      <p>
+       Bitcoin XBT continues to recognize standard SegWit constructions.
+       BIP 110 explicitly identifies witness version 0 P2WPKH and P2WSH as defined witness types.
+      </p>
+
+      <p>
+       When the reduced-data rules are active, some witness data is subject to additional size restrictions.
+       Standard SegWit therefore remains available, but every possible Bitcoin BTC witness construction
+       may not be compatible.
+      </p>
+
+      <h4>
+       Taproot
+      </h4>
+
+      <p>
+       Taproot also remains part of Bitcoin XBT. Pay-to-Taproot, or P2TR,
+       is explicitly recognized as a defined witness version under BIP 110.
+      </p>
+
+      <p>
+       Certain Taproot and Tapscript features are restricted while the reduced-data rules are active,
+       including Taproot annexes, very large control blocks, <code>OP_SUCCESS*</code>,
+       and some Tapscript uses of <code>OP_IF</code> and <code>OP_NOTIF</code>.
+       Taproot key-path spending and permitted script-path constructions remain available.
+      </p>
+
+      <h4>
+       Lightning Network
+      </h4>
+
+      <p>
+       Lightning is an additional protocol built on Bitcoin transactions rather than a base-layer consensus feature.
+      </p>
+
+      <p>
+       Bitcoin XBT retains many of the transaction features that Lightning depends on,
+       so Lightning functionality can potentially be implemented for the network.
+      </p>
+
+      <div class="callout">
+       <p>
+        <strong>Important:</strong>
+        The current Lightning wallet, node, and routing-network support for Bitcoin XBT specific implementations
+        have not been tested or verified.
+       </p>
+      </div>
+
+      <p>
+       Existing Bitcoin BTC Lightning channels should not be treated as automatically portable to Bitcoin XBT.
+       During a persistent chain split, a Lightning node watching one chain can be unaware of a channel transaction occurring
+       on the other chain. This creates particular risks around revoked channel states and time-sensitive penalty transactions.
+      </p>
+
+      <p>
+       Bitcoin XBT will document Lightning support when compatible implementations and operational infrastructure
+       have been verified.
+      </p>
+
+      <h4>
+       Other Bitcoin features
+      </h4>
+
+      <p>
+       Bitcoin XBT inherits much of Bitcoin's existing transaction functionality,
+       but compatibility should be evaluated feature by feature.
+      </p>
+
+      <p>
+       Some functionality may be affected by:
+      </p>
+
+      <ul>
+       <li>The BIP 110 reduced-data consensus rules.</li>
+       <li>The BLAKE2b block-header and proof-of-work transition.</li>
+       <li>Wallet and light-client compatibility.</li>
+       <li>Differences in network infrastructure.</li>
+       <li>Bitcoin XBT-specific transaction or replay-protection rules.</li>
+      </ul>
+
+      <p>
+       Software or services that support Bitcoin BTC does not automatically establish support for Bitcoin XBT.
+      </p>
+
+      <h3>
+       Does Bitcoin XBT support Ordinals, Inscriptions, and Tapscript?
+      </h3>
+
+      <p>
+       Bitcoin XBT retains Taproot and Tapscript functionality, but the reduced-data rules place additional restrictions on 
+       certain script constructions and large data pushes. As a result, ordinary Tapscript use remains possible, 
+       while the common transaction patterns used for Ordinals and Inscriptions are generally incompatible with the reduced-data rules once they are active.
+      </p>
+
+      <h4>
+       Tapscript
+      </h4>
+
+      <p>
+       Tapscript will be supported, but with additional restrictions.
+      </p>
+
+      <p>
+       Bitcoin XBT continues to recognize the Taproot witness version and the defined Tapscript Tapleaf version.
+       It does not disable Taproot or Tapscript as a whole.
+      </p>
+
+      <p>
+       While the reduced-data rules are active, however, several Tapscript constructions are restricted. Among them:
+      </p>
+
+      <ul>
+       <li><code>OP_SUCCESS*</code> opcodes are invalid</li>
+       <li>executing <code>OP_IF</code> or <code>OP_NOTIF</code> in Tapscript is invalid</li>
+       <li>Taproot annexes are invalid</li>
+       <li>Taproot control blocks larger than 257 bytes are invalid</li>
+       <li>individual script-argument witness items larger than 256 bytes are invalid</li>
+      </ul>
+
+      <p>
+       These rules deliberately preserve ordinary monetary and scripting functionality while restricting
+       several methods used for embedding arbitrary data.
+      </p>
+
+      <h4>
+       Ordinals and Inscriptions
+      </h4>
+
+      <p>
+       Ordinals and Inscriptions will not be supported under Bitcoin XBT's reduced-data rules.
+      </p>
+
+      <p>
+       The Ordinals protocol itself is an external indexing convention rather than a Bitcoin consensus feature.
+       However, the common inscription method embeds data inside a Taproot script-path spend,
+       typically using a Tapscript envelope involving <code>OP_IF</code> and data pushes.
+      </p>
+
+      <p>
+       BIP 110 specifically restricts these mechanisms. Its rules prohibit executing <code>OP_IF</code>
+       or <code>OP_NOTIF</code> in Tapscript and restrict large arbitrary-data pushes.
+       The BIP explicitly describes limiting arbitrary-data storage as one of its purposes.
+      </p>
+
+      <p>
+       This means the standard inscription patterns commonly used on Bitcoin BTC would generally fail
+       the Bitcoin XBT reduced-data rules for post-activation outputs.
+      </p>
+
+      <p>
+       The only exception applies to inputs spending UTXOs created before the reduced-data activation height.
+       These UTXOs are grandfathered and remain exempt from the new restrictions,
+       preserving their spendability under the pre-activation rules.
+      </p>
+     </section>
+
+     <section class="prose-section" id="security">
+      <span class="phase-number">
+       Chapter 6
+      </span>
+
+      <h2>
+       Security, Scams, and Risks
+      </h2>
+
+      <h3>
+       What fraud, scams, and risks should I be aware of?
+      </h3>
+
+      <p>
+       The Bitcoin XBT chain split creates opportunities for scammers, malicious software, and costly user mistakes.
+      </p>
+
+      <p>
+       You must be especially cautious when attempting to access, move, exchange, or separate coins associated with the two networks.
+      </p>
+
+      <p>
+       The following will go over some common scams and risks that the community is already seeing.
+      </p>
+
+      <h4>
+       Fake claiming tools
+      </h4>
+
+      <p>
+       Scammers may create websites or applications claiming that they can "claim," "unlock," or "recover" your Bitcoin XBT.
+      </p>
+
+      <p>
+       A legitimate Bitcoin XBT balance does not need to be granted by a third party.
+      </p>
+
+      <p>
+       Never provide a seed phrase, private key, wallet backup, or wallet file to a claiming service.
+      </p>
+
+      <h4>
+       Fraudulent wallets
+      </h4>
+
+      <p>
+       Attackers may distribute fake Bitcoin XBT wallets designed to steal private keys or seed phrases.
+      </p>
+
+      <p>
+       This risk is particularly serious because the same keys may control valuable coins on both Bitcoin BTC and Bitcoin XBT.
+      </p>
+
+      <p>
+       Only use software whose source, release, version, and authenticity can be independently verified.
+      </p>
+
+      <h4>
+       Phishing and impersonation
+      </h4>
+
+      <p>
+       Scammers may imitate Bitcoin XBT websites, developers, exchanges, maintainers, or support personnel.
+      </p>
+
+      <p>
+       Be cautious of:
+      </p>
+
+      <ul>
+       <li>Misleading or misspelled domain names.</li>
+       <li>Unsolicited messages offering assistance.</li>
+       <li>Links distributed through social media or direct messages.</li>
+       <li>Fake software</li>
+       <li>Requests for seed phrases or private keys.</li>
+       <li>Claims that immediate action is required.</li>
+       <li>Fake announcements claiming wallet or exchange support.</li>
+      </ul>
+
+      <p>
+       No support representative will ask you for your seed phrase or private keys.
+      </p>
+
+      <h4>
+       Fake or misleading exchanges
+      </h4>
+
+      <p>
+       A website may falsely claim to support Bitcoin XBT deposits, withdrawals, trading, or distribution.
+      </p>
+
+      <p>
+       Before sending funds, independently verify that the service actually supports the Bitcoin XBT network
+       and determine exactly which functions are available.
+      </p>
+
+      <p>
+       Do not assume that an exchange supporting Bitcoin BTC also supports Bitcoin XBT.
+      </p>
+
+      <h4>
+       Sending coins on the wrong network
+      </h4>
+
+      <p>
+       Bitcoin BTC and Bitcoin XBT have separate block histories beginning at height 961,632.
+      </p>
+
+      <p>
+       You may lose access to funds by:
+      </p>
+
+      <ul>
+       <li>Sending coins to a service that supports only the other network.</li>
+       <li>Using incompatible wallet software.</li>
+       <li>Misunderstanding which network a wallet is connected to.</li>
+       <li>Assuming similar-looking addresses indicate network compatibility.</li>
+      </ul>
+
+      <p>
+       Always verify the destination service and network before sending.
+      </p>
+
+      <h4>
+       Loss of access
+      </h4>
+
+      <p>
+       Users can also lose access without being directly scammed.
+      </p>
+
+      <p>
+       Possible causes include:
+      </p>
+
+      <ul>
+       <li>Discarded wallet backups.</li>
+       <li>Forgotten wallet information.</li>
+       <li>Incompatible software.</li>
+       <li>Incorrect network configuration.</li>
+       <li>Exposing keys to malicious software.</li>
+       <li>Misunderstanding replay behavior.</li>
+       <li>Sending funds to unsupported services.</li>
+      </ul>
+
+      <div class="callout">
+       <p>
+        <strong>Important:</strong>
+        If you sold or moved your Bitcoin BTC after the split, your Bitcoin XBT may still be in your previous wallet or address.
+        Make sure to preserve existing backups of your wallets, addresses, and private keys.
+      </p>
+      </div>
+
+      <h4>
+       What is a replay attack?
+      </h4>
+
+      <p>
+       After a blockchain split, the same pre-split private keys may control coins on both chains.
+      </p>
+
+      <p>
+       If the two networks recognize the same transaction format and signature rules,
+       a transaction created for one network may also be valid on the other.
+       If that transaction is copied and broadcast on the second network, it has been replayed.
+      </p>
+
+      <p>
+       For example, a user may intend to spend Bitcoin BTC while leaving the corresponding Bitcoin XBT untouched.
+       If the transaction is also valid on Bitcoin XBT and is broadcast there,
+       the corresponding XBT coins could move as well.
+      </p>
+
+      <p>
+       The reverse situation may also be possible.
+      </p>
+
+      <p>
+       Bitcoin XBT development includes an opt-in <code>SIGHASH_UNIFIED</code> mechanism intended to make
+       certain signatures chain-specific. Users should rely on the final mainnet rules and verified wallet behavior
+       before assuming that a transaction is protected from replay.
+      </p>
+
+      <p>
+       Replay attacks only apply to pre-split coins. The best way to prevent a replay attack is to perform
+       a coin seperation. See the <a href="#separation">Coin Seperation</a> section for more details.
+      </p>
+
+
+      <h3>
+       Is there a deadline to access my Bitcoin XBT?
+      </h3>
+
+      <p>
+       There is no deadline to access your Bitcoin XBT coins. The coins already belong to you if 
+       you have access to the private keys associated with your Bitcoin BTC pre-split.
+      </p>
+
+      <p>
+       Any person or website asking you to "claim" your Bitcoin XBT is fraudulent and should be avoided.
+      </p>
+
+      <div class="callout">
+       <p>
+        <strong>Important:</strong>
+        There is no deadline to access Bitcoin XBT.
+        Do not let anyone pressure you into "claiming" your Bitcoin XBT.
+      </p>
+      </div>
+     </section>
+
+    </article>
+   </div>
+  </main>

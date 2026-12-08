@@ -1,0 +1,27 @@
+<!-- Footer -->
+ 
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-title">{{ site.title }}</p>
+      <p>This is a public reference for the Bitcoin XBT network, its history,
+         protocol, software, infrastructure, and operational status.</p>
+    </div>
+    <div>
+      <p class="footer-label">Learning</p>
+      {% for link in site.data.dropdowns.learning %}
+      <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+      {% endfor %}
+    </div>
+    <div>
+      <p class="footer-label">Resources</p>
+      {% for link in site.data.dropdowns.resources %}
+      <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© Bitcoin XBT Project 2026. Released under the MIT license.</span>
+    <span></span>
+  </div>
+</footer>

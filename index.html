@@ -1,0 +1,310 @@
+---
+layout: default
+title: Bitcoin XBT | Network Reference
+description: Independent technical reference for Bitcoin XBT, covering the BIP 110 chain split, BLAKE2b mainnet status, network
+  identity, technical data, and user safety.
+robots: index, follow, max-image-preview:large
+og_image_alt: Bitcoin XBT network reference
+twitter_image_alt: Bitcoin XBT network reference
+schema_type: WebSite
+schema_name: Bitcoin XBT
+---
+
+<main>
+    <section class="home-hero">
+      <div class="content-narrow hero-inner">
+        <p class="eyebrow">
+          Public network reference
+        </p>
+
+        <h1>Bitcoin XBT</h1>
+
+        <p class="hero-lede">
+          A public resource for understanding Bitcoin XBT, the history behind the chain split,
+          and the implications for Bitcoin holders.
+        </p>
+
+        <div class="button-row">
+          <a
+            class="button button-dark"
+            href="#snapshot"
+          >
+            Read the Overview
+          </a>
+
+          <a
+            class="button button-light"
+            href="./technicals"
+          >
+            Implications for Users
+          </a>
+        </div>
+
+      <!-- p class="hero-note">
+          Historical record and technical reference for Bitcoin XBT.
+        </p -->
+      </div>
+    </section>
+
+
+    <section
+      class="snapshot"
+      id="snapshot"
+      aria-labelledby="snapshot-title"
+    >
+      <div class="content-wide">
+        <div class="section-heading centered">
+          <p class="eyebrow">
+            Bitcoin XBT at a glance
+          </p>
+
+          <h2 id="snapshot-title">
+            How Bitcoin XBT was created.
+          </h2>
+
+          <p>
+            On 8 August 2026, the mandatory enforcement of BIP 110 on the Bitcoin BTC mainnet
+            caused a chain split at block height 961,632. The new chain became Bitcoin XBT.
+          </p>
+        </div>
+
+        <div class="fork-diagram" aria-label="Bitcoin chain lineage diagram">
+          <div class="shared-history-card">
+            <span class="diagram-kicker">Bitcoin mainnet</span>
+            <strong>Genesis through block 961,631</strong>
+            <span>Bitcoin BTC and Bitcoin XBT shared the same UTXO history pre-split.</span>
+          </div>
+
+          <div class="fork-marker">
+            <span>Split at height 961,632</span>
+          </div>
+
+          <div class="fork-branches">
+            <article class="branch-card">
+              <span class="diagram-kicker">Bitcoin mainnet continuation branch</span>
+              <h3>Bitcoin BTC</h3>
+              <dl>
+                <div>
+                  <dt>Algorithm</dt>
+                  <dd><a href="https://github.com/bitcoin/bitcoin/blob/master/src/crypto/sha256.h" rel="noreferrer">
+                    SHA-256d Proof-of-Work
+                  </a></dd>
+                </div>
+                <div>
+                  <dt>Primary Implementation</dt>
+                  <dd><a href="https://github.com/bitcoin-core" rel="noreferrer">
+                    Bitcoin Core
+                  </a></dd>
+                </div>
+                <div>
+                  <dt>Maximum Supply</dt>
+                  <dd>21,000,000</dd>
+                </div>
+                <div>
+                  <dt>Circulating Supply at Split</dt>
+                  <dd>20,067,600</dd>
+                </div>
+                <div>
+                  <dt>Exchange Listed Name</dt>
+                  <dd>Bitcoin</dd>
+                </div>
+                <div>
+                  <dt>Exchange Listed Ticker</dt>
+                  <dd>BTC</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="branch-card">
+              <span class="diagram-kicker">BIP 110 enforcement branch</span>
+              <h3>Bitcoin XBT</h3>
+              <dl>
+                <div>
+                  <dt>Algorithm</dt>
+                  <dd><a href="https://github.com/bitcoinknots/bitcoin/pull/359" rel="noreferrer">
+                    BLAKE2b Proof-of-Work
+                  </a></dd>
+                </div>
+                <div>
+                  <dt>Primary Implementation</dt>
+                  <dd><a href="https://github.com/bitcoinknots/bitcoin" rel="noreferrer">
+                    Bitcoin Knots
+                  </a></dd>
+                </div>
+                <div>
+                  <dt>Maximum Supply</dt>
+                  <dd>21,000,000</dd>
+                </div>
+                <div>
+                  <dt>Circulating Supply at Split</dt>
+                  <dd>20,067,600</dd>
+                </div>
+                <div>
+                  <dt>Exchange Listed Name</dt>
+                  <dd>Bitcoin XBT</dd>
+                </div>
+                <div>
+                  <dt>Exchange Listed Ticker</dt>
+                  <dd>XBT</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="route-section">
+      <div class="content-wide">
+        <div class="section-heading centered">
+          <p class="eyebrow">
+            Explore the reference
+          </p>
+
+          <h2>History of Bitcoin XBT</h2>
+
+          <p>
+            Read the chain lineage, verify dated events, and inspect the fields
+            required by node operators, miners, wallets, exchanges, and
+            custodians.
+          </p>
+        </div>
+
+        <div class="route-grid">
+          <a href="./history">
+            <span class="card-index">01</span>
+            <h3>From BIP 110 to an independent chain</h3>
+            <p>
+              The original proposal, the enforcement split, and the BLAKE2b
+              continuation.
+            </p>
+            <span class="card-action">
+              Read the detailed history →
+            </span>
+          </a>
+
+          <a href="./timeline">
+            <span class="card-index">02</span>
+            <h3>Timeline of key events and milestones</h3>
+            <p>
+              Follow the implementation path from the chain split through BLAKE2b mainnet activation and the production release.
+            </p>
+            <span class="card-action">
+              See the timeline →
+            </span>
+          </a>
+
+          <a href="./technicals">
+            <span class="card-index">03</span>
+            <h3>Integration facts and chain identity</h3>
+            <p>
+              Consensus, address, release, replay, mining, and RPC verification
+              data.
+            </p>
+            <span class="card-action">
+              Review technical data →
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contrast-section">
+      <div class="content-wide contrast-grid">
+        <div>
+          <p class="eyebrow inverse">
+            Current state
+          </p>
+
+          <h2>
+            Current protocol and network status of Bitcoin XBT.
+          </h2>
+        </div>
+
+        <div class="state-list">
+          <div>
+            <span class="status-label">Verified</span>
+            <p>
+              The chain split at height 961,632 and the early SHA-256d branch.
+            </p>
+          </div>
+
+          <div>
+            <span class="status-label">Verified</span>
+            <p>
+              Block 961,639 is the final SHA-256d block on the Bitcoin XBT branch.
+            </p>
+          </div>
+
+          <div>
+            <span class="status-label">Active</span>
+            <p>
+              BLAKE2b proof of work and the 164-byte version-2 header are active from block 961,640.
+            </p>
+          </div>
+
+          <div>
+            <span class="status-label">Released</span>
+            <p>
+              Bitcoin Knots 29.4.1.knots20260508 is the signed production reference release.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety-section">
+      <div class="content-narrow safety-grid">
+        <div>
+          <p class="eyebrow">
+            Wallet safety
+          </p>
+
+          <h2>
+            Safety considerations after the chain split.
+          </h2>
+        </div>
+
+        <div>
+          <p>
+            Ordinary transactions can remain valid across compatible histories.
+            <code>SIGHASH_UNIFIED</code> is an opt-in, signature-specific replay-protection mechanism
+            implemented in the production Bitcoin Knots reference release.
+          </p>
+
+          <p>
+            Do not move inherited coins without understanding replay behavior
+            and verifying the exact software and rules active on both chains.
+          </p>
+
+          <a
+            class="external-link"
+            href="https://github.com/bitcoinknots/bitcoin/pull/357"
+            rel="noreferrer"
+          >
+            Review the unified signature-hash implementation
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="content-narrow centered">
+        <p class="eyebrow">
+          From Bitcoin to Bitcoin XBT
+        </p>
+
+        <h2>
+          The documented history of Bitcoin XBT.
+        </h2>
+
+        <a
+          class="button button-dark"
+          href="./history"
+        >
+          Read the full history
+        </a>
+      </div>
+    </section>
+  </main>

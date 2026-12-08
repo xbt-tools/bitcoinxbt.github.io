@@ -1,0 +1,57 @@
+<!-- Head -->
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ '/assets/index-CS8UUhtA.css' | relative_url }}"
+        data-rsc-css-href="{{ '/assets/index-CS8UUhtA.css' | relative_url }}"
+        data-precedence="vite-rsc/importer-resources" />
+
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}" />
+  <meta name="robots" content="{{ page.robots | default: 'index, follow' | escape }}" />
+
+  {% unless page.suppress_canonical %}<link rel="canonical" href="{{ page.url | absolute_url }}" />{% endunless %}
+  {% unless page.suppress_social_meta %}
+  <meta property="og:title" content="{{ page.title | escape }}" />
+  <meta property="og:description" content="{{ page.description | escape }}" />
+  <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  <meta property="og:site_name" content="{{ site.title | escape }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="{{ '/og.png' | absolute_url }}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ page.og_image_alt | default: 'Bitcoin XBT network reference' | escape }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page.title | escape }}" />
+  <meta name="twitter:description" content="{{ page.description | escape }}" />
+  <meta name="twitter:image" content="{{ '/og.png' | absolute_url }}" />
+ <meta name="twitter:image:alt" content="{{ page.twitter_image_alt | escape }}" />
+  {% endunless %}
+
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  {% if page.schema_type %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {{ page.schema_type | jsonify }},
+    "name": {{ page.schema_name | jsonify }},
+    {% if page.schema_type == 'WebSite' %}
+    "alternateName": {{ site.subtitle | prepend: 'Bitcoin XBT ' | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }}
+    {% else %}
+    "description": {{ page.schema_description | default: page.description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": {{ site.title | jsonify }},
+      "alternateName": {{ site.subtitle | prepend: 'Bitcoin XBT ' | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }}
+    }
+    {% endif %}
+  }
+  </script>
+  {% endif %}
+</head>

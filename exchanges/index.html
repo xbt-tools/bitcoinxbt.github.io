@@ -1,0 +1,57 @@
+---
+layout: default
+title: Bitcoin XBT Exchange Integration | Network Reference
+description: Bitcoin XBT listing identity, node release, explorer templates, ports, fork anchors, and exchange integration
+  package.
+robots: index, follow
+og_image_alt: Bitcoin XBT independent network reference
+---
+
+<main>
+<section class="page-intro">
+    <div class="content-narrow">
+     <p class="eyebrow">Bitcoin XBT Integrations</p>
+     <h1>Exchange Integration Package</h1>
+     <div class="intro-copy"><p>Operational identity and reference links for exchanges, custodians, brokers, and wallet infrastructure providers integrating Bitcoin XBT.</p></div>
+    </div>
+   </section>
+   <div class="technical-page content-wide">
+    <section class="technical-block" id="listing">
+     <div class="block-heading"><p class="eyebrow">Listing identity</p><h2>Required public and operational fields</h2></div>
+     <dl class="fact-sheet">
+      <div class="fact-row"><dt>Preferred listing name</dt><dd>Bitcoin XBT</dd></div>
+      <div class="fact-row"><dt>Project-declared ticker</dt><dd>XBT</dd></div>
+      <div class="fact-row"><dt>Date of issue (chain split)</dt><dd>8 August 2026</dd></div>
+      <div class="fact-row"><dt>Max supply (nominal)</dt><dd>21,000,000 XBT</dd></div>
+      <div class="fact-row"><dt>Circulating supply at issuance (nominal)</dt><dd>20,067,600 XBT</dd></div>
+      <div class="fact-row"><dt>Website</dt><dd><a href="https://bitcoinxbt.org/" rel="noreferrer">https://bitcoinxbt.org/</a></dd></div>
+      <div class="fact-row"><dt>GitHub / node software</dt><dd><a href="https://github.com/bitcoinknots/bitcoin" rel="noreferrer">Bitcoin Knots</a></dd></div>
+      <div class="fact-row"><dt>Recommended release</dt><dd><code>29.4.1.knots20260508</code></dd></div>
+      <div class="fact-row"><dt>Block explorer</dt><dd><a href="https://mempool.guide/" rel="noreferrer">https://mempool.guide/</a></dd></div>
+      <div class="fact-row"><dt>Explorer TX template</dt><dd><code>https://mempool.guide/tx/{txid}</code></dd></div>
+      <div class="fact-row"><dt>Explorer address template</dt><dd><code>https://mempool.guide/address/{address}</code></dd></div>
+      <div class="fact-row"><dt>Circulating supply URL</dt><dd>No dedicated circulating-supply endpoint is currently published.</dd></div>
+      <div class="fact-row"><dt>P2P message start</dt><dd><code>f9 be b4 d9</code></dd></div>
+      <div class="fact-row"><dt>Default P2P / RPC ports</dt><dd><code>8333</code> / <code>8332</code></dd></div>
+     </dl>
+     <div class="callout"><p><strong>Issue and supply basis:</strong> the date of issue is the date of the first Bitcoin XBT branch block at height 961,632. The 20,067,600 XBT figure is the nominal subsidy-derived supply through the last common height 961,631 and does not subtract lost, burned, or otherwise provably unspendable coins.</p></div>
+    </section>
+    <section class="technical-block" id="anchors">
+     <div class="block-heading"><p class="eyebrow">Chain identity</p><h2>Mandatory fork anchors</h2><p>BTC and XBT overlap on network magic, ports, genesis, and address encodings. Use these hashes as the chain discriminator.</p></div>
+     <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Height</th><th>Expected hash</th></tr></thead><tbody>
+      <tr><td>961,632</td><td><code>0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16</code></td></tr>
+      <tr><td>961,639</td><td><code>00000000000000000001bbc439e13f749dca850d32c7a2834165338713027e65</code></td></tr>
+      <tr><td>961,640</td><td><code>0000000000000050c1e5f69672f459293be14f46e5a494e7a8c8541396f18eeb</code></td></tr>
+     </tbody></table></div>
+     <div class="callout"><p>Deposit crediting and withdrawal broadcast should fail closed when a mandatory checkpoint does not match.</p></div>
+    </section>
+    <section class="technical-block" id="package">
+     <div class="block-heading"><p class="eyebrow">Files</p><h2>Complete integration documentation</h2><p>The full package covers custody recovery, replay-safe separation, node deployment, wallet architecture, deposits, withdrawals, testing, and production readiness.</p></div>
+     <div class="button-row">
+      <a class="button button-light" href="../files/Bitcoin_XBT_Technical_Specifications.pdf">Technical Specifications PDF</a>
+      <a class="button button-light" href="../files/Bitcoin_XBT_Integrations_Guide.pdf">Integration Guide PDF</a>
+      <a class="button button-light" href="../files/bitcoin-xbt-technical-specs.json">Technical Specs JSON</a>
+     </div>
+    </section>
+   </div>
+  </main>

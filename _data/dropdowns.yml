@@ -1,0 +1,19 @@
+# Shared page links. These two groups appear in BOTH the navbar and footer.
+# Edit a label or URL here once to update all 15 pages at the next Jekyll build.
+learning:
+  - label: History
+    url: /history/
+  - label: Users Guide
+    url: /users/
+  - label: Nodes Guide
+    url: /nodes/
+  - label: Miners Guide
+    url: /miners/
+
+resources:
+  - label: Announcements
+    url: /psa/
+  - label: Directory
+    url: /directory/
+  - label: Technicals
+    url: /technicals/

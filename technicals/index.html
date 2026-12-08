@@ -1,0 +1,174 @@
+---
+layout: default
+title: Bitcoin XBT Technical Reference | Network Reference
+description: Production Bitcoin XBT chain identity, BLAKE2b consensus, node release, explorer templates, official logo assets,
+  replay protection, network parameters, and exchange integration data.
+robots: index, follow
+og_image_alt: Bitcoin XBT independent network reference
+---
+
+<main>
+<section class="page-intro">
+    <div class="content-narrow">
+     <p class="eyebrow">Technical reference</p>
+     <h1>Chain identity and integration data</h1>
+     <div class="intro-copy">
+      <p>Production reference for Bitcoin XBT chain identity, node software, network parameters, BLAKE2b proof of work, logo assets, replay protection, custody, and exchange integration.</p>
+     </div>
+    </div>
+
+      <a class="scroll-cue" href="#identity" aria-label="Continue to Chain Identity">
+        <img
+          src="../scroll-down.svg"
+          alt=""
+          aria-hidden="true"
+        />
+      </a>
+   </section>
+
+   <div class="technical-page content-wide">
+    <section class="technical-block" id="identity">
+     <div class="block-heading">
+      <p class="eyebrow">Chain identity</p>
+      <h2>Fork anchors are the network discriminator</h2>
+      <p>Bitcoin XBT shares Bitcoin's genesis block, mainnet network magic, default ports, and address encodings. Services must identify the chain using the fork-anchor hashes below rather than address appearance or <code>chain=main</code>.</p>
+     </div>
+     <div class="data-table-wrap">
+      <table class="data-table">
+       <thead><tr><th>Checkpoint</th><th>Height</th><th>Expected hash</th></tr></thead>
+       <tbody>
+        <tr><td>Last common block</td><td>961,631</td><td><code>00000000000000000000807f9dc917442a67910426d79ebb2f8aa2149327ce8a</code></td></tr>
+        <tr><td>First Bitcoin XBT branch block</td><td>961,632</td><td><code>0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16</code></td></tr>
+        <tr><td>Final SHA-256d block</td><td>961,639</td><td><code>00000000000000000001bbc439e13f749dca850d32c7a2834165338713027e65</code></td></tr>
+        <tr><td>First BLAKE2b block</td><td>961,640</td><td><code>0000000000000050c1e5f69672f459293be14f46e5a494e7a8c8541396f18eeb</code></td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="callout"><p><strong>Mandatory identity rule:</strong> a checkpoint mismatch should disable deposit crediting and withdrawal broadcast.</p></div>
+    </section>
+
+    <section class="technical-block" id="integration">
+     <div class="block-heading">
+      <p class="eyebrow">Exchange and custody integration</p>
+      <h2>Production fact sheet</h2>
+      <p>These are the project-declared and operational values intended for exchange, wallet, custodian, explorer, and infrastructure integration.</p>
+     </div>
+     <dl class="fact-sheet">
+      <div class="fact-row"><dt>Preferred listing name</dt><dd>Bitcoin XBT</dd></div>
+      <div class="fact-row"><dt>Project-declared ticker</dt><dd>XBT</dd></div>
+      <div class="fact-row"><dt>Date of issue (chain split)</dt><dd>8 August 2026</dd></div>
+      <div class="fact-row"><dt>Max Supply (nominal)</dt><dd>21,000,000 XBT</dd></div>
+      <div class="fact-row"><dt>Circulating supply at issuance (nominal)</dt><dd>20,067,600 XBT</dd></div>
+      <div class="fact-row"><dt>Website</dt><dd><a href="https://bitcoinxbt.org/" rel="noreferrer">https://bitcoinxbt.org/</a></dd></div>
+      <div class="fact-row"><dt>Asset type</dt><dd>Native UTXO coin</dd></div>
+      <div class="fact-row"><dt>Decimal places</dt><dd>8</dd></div>
+      <div class="fact-row"><dt>Base units per coin</dt><dd>100,000,000</dd></div>
+      <div class="fact-row"><dt>Reference implementation</dt><dd><a href="https://github.com/bitcoinknots/bitcoin" rel="noreferrer">Bitcoin Knots</a></dd></div>
+      <div class="fact-row"><dt>Recommended release</dt><dd><code>29.4.1.knots20260508</code> / <code>v29.4.1.knots20260508</code></dd></div>
+      <div class="fact-row"><dt>Release directory</dt><dd><a href="https://bitcoinknots.org/files/29.x/29.4.1.knots20260508/" rel="noreferrer">bitcoinknots.org/files/29.x/29.4.1.knots20260508/</a></dd></div>
+      <div class="fact-row"><dt>Block explorer</dt><dd><a href="https://mempool.guide/" rel="noreferrer">https://mempool.guide/</a></dd></div>
+      <div class="fact-row"><dt>Explorer transaction template</dt><dd><code>https://mempool.guide/tx/{txid}</code></dd></div>
+      <div class="fact-row"><dt>Explorer address template</dt><dd><code>https://mempool.guide/address/{address}</code></dd></div>
+      <div class="fact-row"><dt>Circulating supply URL</dt><dd>No dedicated circulating-supply endpoint is currently published.</dd></div>
+      <div class="fact-row"><dt>RPC chain name</dt><dd><code>main</code> (not unique to Bitcoin XBT)</dd></div>
+      <div class="fact-row"><dt>P2P message start</dt><dd><code>f9 be b4 d9</code></dd></div>
+      <div class="fact-row"><dt>Default P2P port</dt><dd><code>8333</code></dd></div>
+      <div class="fact-row"><dt>Default RPC port</dt><dd><code>8332</code></dd></div>
+      <div class="fact-row"><dt>P2PKH / P2SH</dt><dd><code>0x00</code> / <code>0x05</code></dd></div>
+      <div class="fact-row"><dt>Bech32 HRP</dt><dd><code>bc</code></dd></div>
+      <div class="fact-row"><dt>BIP32 public / private prefix</dt><dd><code>0488b21e</code> / <code>0488ade4</code></dd></div>
+     </dl>
+     <div class="callout"><p><strong>Issue and supply basis:</strong> the date of issue is the date of the first Bitcoin XBT branch block at height 961,632. The 20,067,600 XBT figure is the nominal subsidy-derived supply through the last common height 961,631 and does not subtract lost, burned, or otherwise provably unspendable coins.</p></div>
+    </section>
+
+    <section class="technical-block" id="consensus">
+     <div class="block-heading">
+      <p class="eyebrow">Consensus transition</p>
+      <h2>BLAKE2b and version-2 headers</h2>
+      <p>The Bitcoin XBT branch used SHA-256d through height 961,639 and permanently switched to BLAKE2b at height 961,640 on 30 August 2026.</p>
+     </div>
+     <div class="data-table-wrap">
+      <table class="data-table">
+       <thead><tr><th>Property</th><th>Value</th></tr></thead>
+       <tbody>
+        <tr><td>Proof of work through 961,639</td><td>SHA-256d</td></tr>
+        <tr><td>Proof of work from 961,640</td><td>BLAKE2b, permanent</td></tr>
+        <tr><td>Legacy header size</td><td>80 bytes</td></tr>
+        <tr><td>Header size from 961,640</td><td>164 bytes, header generation 2</td></tr>
+        <tr><td>Target spacing</td><td>600 seconds</td></tr>
+        <tr><td>Legacy target timespan parameter</td><td>1,209,600 seconds</td></tr>
+        <tr><td>Mainnet BLAKE2b target shift</td><td>22</td></tr>
+        <tr><td>Coinbase maturity</td><td>100 blocks</td></tr>
+        <tr><td>Subsidy halving interval</td><td>210,000 blocks</td></tr>
+        <tr><td>Next halving height</td><td>1,050,000</td></tr>
+        <tr><td>Nominal max supply</td><td>21,000,000 XBT</td></tr>
+        <tr><td>Nominal issued supply at split</td><td>20,067,600 XBT</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <p>Raw-header consumers must support the version-2 fields exposed by the reference node, including <code>txcount</code>, <code>header_version</code>, <code>nonce2</code>, <code>nonce3</code>, <code>extranonce</code>, <code>time_offset</code>, <code>header_flags</code>, <code>xor_key</code>, <code>xor_key_mask_clear_bits</code>, and <code>mm_rhs</code>.</p>
+    </section>
+
+    <section class="technical-block" id="reduced-data">
+     <div class="block-heading">
+      <p class="eyebrow">Temporary consensus window</p>
+      <h2>Reduced-data rules</h2>
+      <p>The temporary reduced-data window activates with BLAKE2b at height 961,640 and expires according to previous-block median time past at 1 September 2027 00:00 UTC. BLAKE2b remains active after expiry.</p>
+     </div>
+     <dl class="fact-sheet">
+      <div class="fact-row"><dt>Activation height</dt><dd>961,640</dd></div>
+      <div class="fact-row"><dt>Expiry clock</dt><dd>Previous block median time past</dd></div>
+      <div class="fact-row"><dt>Expiry time</dt><dd>1 September 2027 00:00 UTC</dd></div>
+      <div class="fact-row"><dt>Temporary maximum block weight</dt><dd>800,000 weight units</dd></div>
+      <div class="fact-row"><dt>Approximate serialized size</dt><dd>About 300 kB</dd></div>
+     </dl>
+    </section>
+
+    <section class="technical-block" id="replay">
+     <div class="block-heading">
+      <p class="eyebrow">Replay protection and custody</p>
+      <h2>SIGHASH_UNIFIED is opt-in</h2>
+      <p>Ordinary signatures spending shared pre-fork outputs can remain valid on both histories. <code>SIGHASH_UNIFIED</code> uses hash-type bit <code>0x20</code> and tagged hash <code>UnifiedSighash</code> to provide one-way replay protection for signatures that opt in.</p>
+     </div>
+     <div class="data-table-wrap">
+      <table class="data-table">
+       <thead><tr><th>Property</th><th>Value</th></tr></thead>
+       <tbody>
+        <tr><td>Opt-in granularity</td><td>Per signature</td></tr>
+        <tr><td>Covered script families</td><td>Bare/P2SH, SegWit v0, Taproot key path, Tapscript</td></tr>
+        <tr><td>Signer input data</td><td>Value and scriptPubKey of every spent output</td></tr>
+        <tr><td>Reference test vectors</td><td>166</td></tr>
+        <tr><td>Normal withdrawal inventory</td><td>Use <code>XBT_ONLY</code> outputs; exclude <code>SHARED</code> and <code>UNKNOWN</code></td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="callout"><p>BTC and XBT systems should use separate data directories, node processes, wallet databases, signer namespaces, deposit mappings, withdrawal queues, broadcast paths, and accounting asset IDs.</p></div>
+    </section>
+
+    <section class="technical-block" id="rpc">
+     <div class="block-heading">
+      <p class="eyebrow">Production verification</p>
+      <h2>Minimum RPC identity profile</h2>
+     </div>
+    <p>Check the following. A service should fail closed if a mandatory checkpoint fails, the node reports initial block download, the wallet or indexer materially lags the node, RPC health fails, or the signer is unavailable.</p>
+     <pre class="code-block"><code>bitcoin-cli getblockchaininfo
+bitcoin-cli getdeploymentinfo
+bitcoin-cli getblockhash 961632
+bitcoin-cli getblockhash 961639
+bitcoin-cli getblockhash 961640</code></pre>
+    </section>
+
+    <section class="technical-block" id="files">
+     <div class="block-heading">
+      <p class="eyebrow">Integration package</p>
+      <h2>Viewable specifications</h2>
+      <p>The Markdown, PDF, and JSON files below carry the same production chain identity and integration values used by this page.</p>
+     </div>
+     <div class="button-row">
+      <a class="button button-light" href="../files/Bitcoin_XBT_Technical_Specifications.pdf">Technical Specifications PDF</a>
+      <a class="button button-light" href="../files/Bitcoin_XBT_Integrations_Guide.pdf">Integrations Guide PDF</a>
+      <a class="button button-light" href="../files/bitcoin-xbt-technical-specs.json">Technical Specs JSON</a>
+     </div>
+    </section>
+   </div>
+  </main>

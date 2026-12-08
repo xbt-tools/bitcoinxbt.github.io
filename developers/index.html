@@ -1,0 +1,57 @@
+---
+layout: default
+title: Bitcoin XBT Developer Reference | Network Reference
+description: Bitcoin XBT developer reference for BLAKE2b activation, version-2 headers, fork-anchor RPC checks, SIGHASH_UNIFIED,
+  and regtest integration testing.
+robots: index, follow
+og_image_alt: Bitcoin XBT independent network reference
+---
+
+<main>
+<section class="page-intro">
+    <div class="content-narrow">
+     <p class="eyebrow">Developer reference</p>
+     <h1>Building for Bitcoin XBT</h1>
+     <div class="intro-copy"><p>Consensus transition, raw-header compatibility, chain identity, RPC verification, replay protection, and engineering-test references for Bitcoin XBT software.</p></div>
+    </div>
+   </section>
+   <div class="technical-page content-wide">
+    <section class="technical-block" id="boundary">
+     <div class="block-heading"><p class="eyebrow">Consensus boundary</p><h2>Height 961,640 changes proof of work and header format</h2></div>
+     <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Property</th><th>Before 961,640</th><th>From 961,640</th></tr></thead><tbody>
+      <tr><td>Proof of work</td><td>SHA-256d</td><td>BLAKE2b</td></tr>
+      <tr><td>Header size</td><td>80 bytes</td><td>164 bytes</td></tr>
+      <tr><td>Header generation</td><td>Legacy</td><td>Version 2</td></tr>
+     </tbody></table></div>
+     <p>Applications that delegate validation to Bitcoin Knots can consume normalized RPC output. Independent raw-header validators must implement the reference version-2 BLAKE2b rules.</p>
+    </section>
+    <section class="technical-block" id="rpc-checks">
+     <div class="block-heading"><p class="eyebrow">Chain verification</p><h2>Verify fork anchors before operating</h2></div>
+     <pre><code>bitcoin-cli getblockchaininfo
+bitcoin-cli getdeploymentinfo
+bitcoin-cli getblockhash 961632
+bitcoin-cli getblockhash 961639
+bitcoin-cli getblockhash 961640</code></pre>
+     <p>Expected hashes are published on the <a href="../technicals/#identity">Technicals page</a> and in the Technical Specifications.</p>
+    </section>
+    <section class="technical-block" id="signing">
+     <div class="block-heading"><p class="eyebrow">Signing and replay</p><h2>SIGHASH_UNIFIED</h2></div>
+     <p><code>SIGHASH_UNIFIED</code> is opt-in per signature, uses hash-type bit <code>0x20</code>, and requires the value and scriptPubKey of every spent output. Ordinary signatures can remain replayable when the same pre-fork inputs are valid on both histories.</p>
+    </section>
+    <section class="technical-block" id="regtest">
+     <div class="block-heading"><p class="eyebrow">Engineering tests</p><h2>Regtest activation controls</h2></div>
+     <pre><code>-testactivationheight=blake2b@&lt;height&gt;
+-rdtsexpiry=&lt;unix_time&gt;
+-blake2b_headline=&lt;headline&gt;</code></pre>
+     <p>These reference-node arguments allow controlled transition testing without depending on mainnet timing.</p>
+    </section>
+    <section class="technical-block" id="developer-files">
+     <div class="block-heading"><p class="eyebrow">Specifications</p><h2>Implementation references</h2></div>
+     <div class="button-row">
+      <a class="button button-dark" href="https://github.com/bitcoinknots/bitcoin" rel="noreferrer">Bitcoin Knots source</a>
+      <a class="button button-light" href="../files/Bitcoin_XBT_Technical_Specifications.pdf">Technical Specifications PDF</a>
+      <a class="button button-light" href="../files/bitcoin-xbt-technical-specs.json">Technical Specs JSON</a>
+     </div>
+    </section>
+   </div>
+  </main>

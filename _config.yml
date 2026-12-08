@@ -1,0 +1,21 @@
+# Shared site settings. GitHub Pages builds this Jekyll site from the publishing branch.
+title: "Bitcoin XBT"
+subtitle: "Network Reference"
+url: "https://bitcoinxbt.org"
+baseurl: ""
+lang: "en"
+
+# Retain downloadable Markdown (.md) files in /files/ at their current URLs.
+# GitHub Pages may enable this plugin automatically; these files do not use front matter.
+optional_front_matter:
+  enabled: false
+
+# Exclude source documentation and local build tooling from public output.
+exclude:
+  - README.md
+  - JEKYLL_SETUP.md
+  - safety/index.txt
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

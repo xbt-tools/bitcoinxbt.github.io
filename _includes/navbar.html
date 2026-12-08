@@ -1,0 +1,27 @@
+<!-- Nav Bar -->
+ 
+<header class="site-header">
+  <div class="header-inner">
+    {% include brand.html %}
+    <nav aria-label="Primary navigation">
+      <a href="{{ '/' | relative_url }}">Overview</a>
+      <div class="nav-dropdown">
+        <span class="nav-dropdown-label">Learning</span>
+        <div class="nav-dropdown-menu">
+          {% for link in site.data.dropdowns.learning %}
+          <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="nav-dropdown nav-resources">
+        <span class="nav-dropdown-label">Resources</span>
+        <div class="nav-dropdown-menu">
+          {% for link in site.data.dropdowns.resources %}
+          <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </nav>
+  </div>
+</header>
